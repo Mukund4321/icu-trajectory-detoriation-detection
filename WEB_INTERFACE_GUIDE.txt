@@ -1,0 +1,468 @@
+═══════════════════════════════════════════════════════════════════
+  ICU TRAJECTORY DETECTION - WEB INTERFACE GUIDE
+  Interactive Dashboard for Custom Dataset Training
+═══════════════════════════════════════════════════════════════════
+
+QUICK START
+═══════════════════════════════════════════════════════════════════
+
+1. INSTALL DEPENDENCIES (First Time Only)
+   
+   Open PowerShell/Command Prompt in this folder and run:
+   
+   pip install -r requirements.txt
+   
+   This installs: pandas, numpy, scikit-learn, pytorch, matplotlib, 
+   seaborn, streamlit, and other dependencies.
+
+2. LAUNCH THE WEB INTERFACE
+   
+   Option A - Double-click:
+   • Double-click "launch_app.bat"
+   
+   Option B - Command line:
+   • Open terminal in this folder
+   • Run: streamlit run app.py
+   
+   The app will automatically open in your default web browser.
+   Default URL: http://localhost:8501
+
+3. USE THE INTERFACE
+   See "INTERFACE GUIDE" section below for detailed instructions.
+
+═══════════════════════════════════════════════════════════════════
+  INTERFACE GUIDE
+═══════════════════════════════════════════════════════════════════
+
+📱 NAVIGATION (Left Sidebar)
+────────────────────────────────────────────────────────────────────
+• 🏠 Home - Welcome page with overview
+• 📊 Data Upload & Explore - Upload your CSV or generate test data
+• 🤖 Train Models - Configure and train AI models
+• 📈 View Results - Performance metrics and visualizations
+• 🩺 Patient Monitor - Individual patient trajectory analysis
+
+🏠 HOME PAGE
+────────────────────────────────────────────────────────────────────
+• System overview and feature highlights
+• Quick start guide
+• CSV format requirements
+• Example data format
+
+📊 DATA UPLOAD & EXPLORE
+────────────────────────────────────────────────────────────────────
+
+Upload Custom Dataset:
+1. Click "Browse files" button
+2. Select your CSV file (must have required columns)
+3. System automatically validates and loads data
+
+Required CSV Format:
+┌────────────┬────────────────────┬────────────┬─────────────┬──────────────┬──────┬───────────────────┬─────────────┬───────┐
+│ patient_id │ timestamp          │ heart_rate │ systolic_bp │ diastolic_bp │ spo2 │ respiratory_rate  │ temperature │ label │
+├────────────┼────────────────────┼────────────┼─────────────┼──────────────┼──────┼───────────────────┼─────────────┼───────┤
+│ 1          │ 2025-01-01 00:00:00│ 72.5       │ 120         │ 80           │ 97.2 │ 16                │ 37.1        │ 0     │
+│ 1          │ 2025-01-01 00:05:00│ 73.1       │ 119         │ 79           │ 97.1 │ 16                │ 37.0        │ 0     │
+│ 2          │ 2025-01-01 00:00:00│ 85.3       │ 105         │ 65           │ 94.8 │ 22                │ 37.8        │ 1     │
+└────────────┴────────────────────┴────────────┴─────────────┴──────────────┴──────┴───────────────────┴─────────────┴───────┘
+
+Label: 0 = Stable, 1 = Deteriorating
+
+Column Requirements:
+• patient_id: Unique identifier for each patient (integer or string)
+• timestamp: Date/time of measurement (YYYY-MM-DD HH:MM:SS format)
+• heart_rate: Heart rate in beats per minute (bpm)
+• systolic_bp: Systolic blood pressure in mmHg
+• diastolic_bp: Diastolic blood pressure in mmHg
+• spo2: Oxygen saturation percentage (%)
+• respiratory_rate: Breaths per minute
+• temperature: Body temperature in Celsius
+• label: Ground truth (0=stable, 1=deteriorating)
+
+Generate Synthetic Data:
+• Click "🎲 Generate Synthetic Data" in sidebar
+• Creates 50 patients with 100 records each
+• Includes realistic vital sign patterns
+• Perfect for testing the system
+
+Data Exploration Features:
+• Overview metrics (total records, patients, deterioration rate)
+• Data preview table
+• Column validation
+• Statistical summaries
+• Visualizations:
+  - Distribution plots for each vital sign
+  - Time series for selected patient
+  - Correlation heatmap
+• Download processed data as CSV
+
+🤖 TRAIN MODELS
+────────────────────────────────────────────────────────────────────
+
+Configuration Options:
+
+Preprocessing:
+• Resample Interval: 5min, 10min, or 15min
+  - Standardizes irregular time series
+  - Recommended: 5min for high-frequency data
+  
+• Smoothing Window: 1-10 records
+  - Reduces noise with rolling average
+  - Recommended: 3 for moderate smoothing
+
+Model Settings:
+• Test Set Size: 10-40%
+  - Portion of data reserved for testing
+  - Recommended: 20% (0.2)
+  
+• LSTM Epochs: 10-100
+  - Number of training iterations
+  - Recommended: 50 (early stopping included)
+
+Model Selection:
+☑ Logistic Regression - Fast linear classifier
+☑ Random Forest - Ensemble tree-based model
+☑ LSTM - Deep learning sequential model
+☑ Trajectory Logic - Rule-based detection
+
+Training Process:
+1. Select models to train (check boxes)
+2. Adjust configuration if needed
+3. Click "🚀 Train All Selected Models"
+4. Watch progress bar (5 steps)
+5. View quick results summary
+
+Training Steps:
+• Step 1/5: Preprocessing (resampling, smoothing, normalization)
+• Step 2/5: Feature Engineering (38 features + sequences)
+• Step 3/5: ML Models (Logistic Regression, Random Forest)
+• Step 4/5: LSTM Deep Learning
+• Step 5/5: Trajectory-Based Detection
+
+Expected Training Time:
+• Small dataset (1,000 records): ~30 seconds
+• Medium dataset (10,000 records): ~2-3 minutes
+• Large dataset (100,000+ records): ~10-15 minutes
+
+📈 VIEW RESULTS
+────────────────────────────────────────────────────────────────────
+
+Performance Comparison:
+• Side-by-side metrics table
+• Highlights best-performing models
+• Metrics: Accuracy, Precision, Recall, F1-Score, AUC-ROC
+
+Visualizations (4 Tabs):
+
+1. ROC Curves
+   - Receiver Operating Characteristic curves
+   - Shows trade-off between TPR and FPR
+   - Higher AUC = better discrimination
+   
+2. Confusion Matrices
+   - True vs. Predicted classifications
+   - Identify false positives/negatives
+   - One matrix per model
+   
+3. Metrics Comparison
+   - Bar chart comparing all metrics
+   - Radar chart for multi-dimensional view
+   - Easy visual comparison
+   
+4. Feature Importance
+   - Top 10 most influential features
+   - Separate plots for each ML model
+   - Understand what drives predictions
+
+LSTM Training History:
+• Loss curves over epochs
+• Training vs. validation loss
+• Monitor overfitting
+
+Downloads:
+• 📥 Metrics CSV - Numerical results
+• 📥 Report TXT - Formatted summary
+
+🩺 PATIENT MONITOR
+────────────────────────────────────────────────────────────────────
+
+Individual Patient Analysis:
+1. Select patient from dropdown
+2. View patient summary metrics
+3. Analyze vital sign trajectories
+4. See model predictions (if trained)
+
+Features:
+• Total records and duration
+• Current status (Stable/Deteriorating)
+• 6-panel vital signs plot
+• Red markers on deteriorating periods
+• Prediction overlay (if available)
+• Instability score timeline
+• Complete data table
+
+Interpretation:
+• Blue line: Normal vital sign trajectory
+• Red X markers: Deteriorating periods (ground truth)
+• Orange shading: Model predictions
+• Purple line: Instability score (0-1 scale)
+
+═══════════════════════════════════════════════════════════════════
+  ADVANCED USAGE
+═══════════════════════════════════════════════════════════════════
+
+CUSTOM DATASET TIPS
+────────────────────────────────────────────────────────────────────
+
+Data Quality:
+• Minimum 5 patients recommended
+• At least 50 records per patient for stable features
+• Include both deteriorating and stable cases
+• Balance classes (aim for 20-40% deteriorating)
+
+Timestamp Handling:
+• Must be chronological per patient
+• Irregular sampling is OK (preprocessing handles it)
+• Gaps in data are acceptable
+
+Missing Values:
+• System handles missing vital signs automatically
+• Uses forward/backward fill and interpolation
+• Extreme outliers are smoothed
+
+Label Creation:
+• Label=1 for deteriorating periods
+• Label=0 for stable periods
+• Can be continuous or episodic
+• No minimum deterioration duration
+
+PERFORMANCE OPTIMIZATION
+────────────────────────────────────────────────────────────────────
+
+For Large Datasets:
+1. Reduce LSTM epochs to 30-40
+2. Increase test size to 0.3 to speed up training
+3. Train models individually instead of all at once
+4. Use 10min or 15min resample interval
+
+For Better Accuracy:
+1. Ensure balanced classes (similar number stable/deteriorating)
+2. Include more patients (50+ recommended)
+3. Increase LSTM epochs to 70-100
+4. Use smaller smoothing window (1-2)
+5. Try 5min resample for high-frequency data
+
+INTERPRETING RESULTS
+────────────────────────────────────────────────────────────────────
+
+Key Metrics:
+• Accuracy: Overall correctness (good for balanced data)
+• Precision: When model says "deteriorating", how often is it right?
+• Recall: Of all actual deteriorating cases, how many did we catch?
+• F1-Score: Harmonic mean of precision and recall (balanced metric)
+• AUC-ROC: Overall discrimination ability (0.5=random, 1.0=perfect)
+
+Clinical Preference:
+• High Recall: Minimize missed deterioration (few false negatives)
+• High Precision: Minimize false alarms (few false positives)
+• Balance: Maximize F1-Score
+
+Model Selection:
+• Logistic Regression: Fast, interpretable baseline
+• Random Forest: Often best accuracy, good feature importance
+• LSTM: Best for capturing temporal patterns
+• Trajectory Logic: Rules-based, highly interpretable
+
+═══════════════════════════════════════════════════════════════════
+  TROUBLESHOOTING
+═══════════════════════════════════════════════════════════════════
+
+"Module not found" error:
+→ Run: pip install -r requirements.txt
+
+"Port 8501 already in use":
+→ Close other Streamlit instances or specify different port:
+  streamlit run app.py --server.port 8502
+
+CSV upload fails:
+→ Check that all required columns are present
+→ Verify timestamp format (YYYY-MM-DD HH:MM:SS)
+→ Ensure numeric values for vital signs
+→ Check for column name typos (case-sensitive)
+
+Training takes too long:
+→ Reduce LSTM epochs
+→ Increase test size
+→ Train fewer models
+→ Use coarser resample interval
+
+Out of memory error:
+→ Reduce dataset size (sample fewer patients)
+→ Increase resample interval to 15min
+→ Close other applications
+→ Reduce LSTM batch size (requires code edit)
+
+Models don't train:
+→ Verify data has both labels (0 and 1)
+→ Check sufficient records per patient (50+ recommended)
+→ Ensure no completely missing vital signs columns
+
+Low model performance:
+→ Check data quality and labeling
+→ Increase dataset size
+→ Balance classes (similar stable/deteriorating counts)
+→ Adjust preprocessing parameters
+→ Try different resample intervals
+
+═══════════════════════════════════════════════════════════════════
+  KEYBOARD SHORTCUTS
+═══════════════════════════════════════════════════════════════════
+
+While in browser:
+• Ctrl + R - Refresh page
+• Ctrl + C (in terminal) - Stop server
+• F11 - Full screen mode
+
+Streamlit specific:
+• R - Rerun application
+• C - Clear cache
+• ? - Show keyboard shortcuts
+
+═══════════════════════════════════════════════════════════════════
+  EXAMPLE WORKFLOW
+═══════════════════════════════════════════════════════════════════
+
+Scenario: Training with Custom Hospital Data
+────────────────────────────────────────────────────────────────────
+
+1. Prepare Your Data
+   • Export ICU data to CSV with required columns
+   • Ensure proper timestamp format
+   • Label deterioration periods (1) and stable periods (0)
+   • Save as "my_icu_data.csv"
+
+2. Launch Web Interface
+   • Double-click launch_app.bat
+   • Wait for browser to open
+
+3. Upload Data
+   • Go to "📊 Data Upload & Explore"
+   • Click "Browse files" and select "my_icu_data.csv"
+   • Verify data loads successfully
+   • Check Overview metrics
+   • Explore visualizations
+
+4. Train Models
+   • Go to "🤖 Train Models"
+   • Settings:
+     - Resample: 5min
+     - Smoothing: 3
+     - Test Size: 0.2
+     - LSTM Epochs: 50
+   • Check all 4 models
+   • Click "🚀 Train All Selected Models"
+   • Wait for completion (~2-3 minutes)
+
+5. Analyze Results
+   • Go to "📈 View Results"
+   • Review performance comparison table
+   • Examine ROC curves (look for high AUC)
+   • Check confusion matrices (minimize false negatives)
+   • View feature importance
+   • Download metrics CSV for records
+
+6. Monitor Individual Patients
+   • Go to "🩺 Patient Monitor"
+   • Select high-risk patient from dropdown
+   • Review vital sign trajectories
+   • Check model predictions vs. ground truth
+   • Identify early warning patterns
+
+7. Iterate and Improve
+   • If performance is low:
+     * Check data quality
+     * Add more patients
+     * Balance classes
+     * Adjust preprocessing
+   • Retrain with different settings
+   • Compare results
+
+═══════════════════════════════════════════════════════════════════
+  SUPPORT & RESOURCES
+═══════════════════════════════════════════════════════════════════
+
+Documentation:
+• README.md - Project overview
+• RESEARCH_METHODOLOGY.md - Technical details
+• PROJECT_MANIFEST.md - File structure guide
+• This file - Web interface guide
+
+Python Scripts:
+• app.py - Main web interface
+• main.py - Command-line pipeline (alternative)
+• quick_start.py - Interactive menu
+• validate.py - Setup validator
+• tests.py - Unit tests
+
+For Issues:
+1. Check troubleshooting section above
+2. Review error messages in terminal
+3. Verify requirements.txt installed correctly
+4. Check that all CSV columns are present
+
+═══════════════════════════════════════════════════════════════════
+  VERSION INFORMATION
+═══════════════════════════════════════════════════════════════════
+
+System Version: 1.0
+Created: 2026
+Framework: Streamlit 1.28+
+Python: 3.8+
+
+Key Dependencies:
+• pandas>=1.5.0 - Data manipulation
+• scikit-learn>=1.2.0 - Machine learning
+• pytorch>=2.0.0 - Deep learning
+• streamlit>=1.28.0 - Web interface
+• matplotlib>=3.6.0 - Visualization
+
+═══════════════════════════════════════════════════════════════════
+
+Happy Analyzing! 🏥📊
+
+
+
+http://localhost:8000/docs Patient ID	Heart Rate	Respiratory Rate	Timestamp	Body Temperature	Oxygen Saturation	Systolic Blood Pressure	Diastolic Blood Pressure	Age	Gender	Weight (kg)	Height (m)	Derived_HRV	Derived_Pulse_Pressure	Derived_BMI	Derived_MAP	Risk Category
+
+
+WHICH WAY IS IT AFFECTED? WHAT TO DO AND WHAT TO CARE?SHOULD HE GO TO THE ICU ETC
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+python -m uvicorn backend:app --reload --port 8000
+

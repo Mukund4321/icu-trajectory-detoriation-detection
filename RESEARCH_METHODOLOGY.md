@@ -603,5 +603,8 @@ patient_id,timestamp,heart_rate,systolic_bp,diastolic_bp,spo2,respiratory_rate,t
 
 ---
 
+python -m uvicorn backend:app --reload --port 8000
+
+
 **Document Version**: 1.0  
 **Last Updated**: February 2025
