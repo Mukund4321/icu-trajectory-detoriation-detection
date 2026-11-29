@@ -60,7 +60,7 @@ Install packages with `"C:\Users\Mukund\Medical Trajectory\.venv\Scripts\python.
 - **Secondary dataset:** `data/raw/human_vital_signs_dataset_2024.csv` (200,020 rows, 17 columns). On analysis it is **cross-sectional**: one row per patient, synthetic timestamps, a balanced "High/Low Risk" label. It can't be used for trajectory modelling. Its only valid use is as a "snapshot-only" baseline (`load_human_vitals_static()`).
 - **Synthetic fallback:** `generate_synthetic_icu_data()` produces 5-minute synthetic data if PhysioNet files are absent. `main.py` auto-detects which source is available.
 
-### 3.2 Leakage-safe data pipeline
+### 3.2 Leakage-safe data pipeline (Learn) 
 
 - **Patient-level split before any preprocessing** (`patient_level_split()`, 70/10/20 train/val/test). No patient's windows appear in more than one split, and normalisation stats are not computed on test patients.
 - **Resampling** is auto-detected: 1 h for PhysioNet (its native rate), 5 min for synthetic data.
@@ -68,7 +68,7 @@ Install packages with `"C:\Users\Mukund\Medical Trajectory\.venv\Scripts\python.
 - **Causal smoothing:** rolling mean with `center=False`, so no future values leak into the present.
 - **Per-patient z-score normalisation using only a baseline window** (the first N records), not the whole stay, which would also leak future information.
 
-### 3.3 Feature engineering (`TrajectoryFeatureEngineer`)
+### 3.3 Feature engineering (`TrajectoryFeatureEngineer`) (Learn)
 
 - Sliding windows of **12 hours** (`window_size=12`) with stride 1.
 - **38-D feature vector per window.** For each of the 6 vitals:
